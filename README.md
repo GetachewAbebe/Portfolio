@@ -1,32 +1,72 @@
-# React + TypeScript + Vite
+# Getachew Abebe: Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+My portfolio as an AI Engineer: selected projects, measured results, experience and contact details, in a fast, accessible single-page site.
 
-Currently, two official plugins are available:
+![The portfolio's opening screen: portrait, headline and key numbers](docs/images/desktop.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Highlights
 
-## React Compiler
+- **Responsive** from 320px phones to wide desktops, with a dedicated phone menu
+- **Accessible:** automated WCAG 2.2 AA checks, keyboard support and reduced-motion support
+- **Content kept apart from code:** projects, jobs and skills live in one typed file
+- **Prerendered:** the full content is in the HTML, so search engines can read it without JavaScript
+- **Tested:** end-to-end tests run on desktop and phone layouts for every push and pull request
+- **Light:** the animated background is a small canvas component, with no particle library
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+| Area      | Tools                                  |
+| --------- | -------------------------------------- |
+| UI        | React 19, TypeScript, Tailwind CSS 4   |
+| Animation | Framer Motion, Canvas API              |
+| Build     | Vite 8                                 |
+| Quality   | Playwright, axe-core, Oxlint, Prettier |
+| Delivery  | GitHub Actions, GitHub Pages           |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Requires Node.js 22 or later.
+
+```bash
+git clone https://github.com/GetachewAbebe/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Then open <http://localhost:5173>.
+
+| Command           | Does                                                       |
+| ----------------- | ---------------------------------------------------------- |
+| `npm run dev`     | start the development server                               |
+| `npm run build`   | type check, build and prerender into `dist/`               |
+| `npm run preview` | serve the production build                                 |
+| `npm test`        | end-to-end and accessibility tests, against the last build |
+| `npm run lint`    | lint with Oxlint                                           |
+| `npm run format`  | format with Prettier                                       |
+| `npm run check`   | everything CI runs                                         |
+
+The first test run needs a browser: `npx playwright install chromium`.
+
+## Project structure
+
+```text
+src/
+  components/   one folder per section, plus shared Section and TagList
+  data/         portfolio.ts, the site's content
+public/         photo, CV and other static files
+e2e/            Playwright tests
+scripts/        build-time prerendering
+docs/           project documentation
+.github/        CI, deployment and dependency updates
+```
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md): how the site is put together, and why
+- [Updating content](docs/CONTENT.md): change projects, jobs, skills, the photo or the CV
+- [Deployment](docs/DEPLOYMENT.md): publish to GitHub Pages
+
+## Contact
+
+[Email](mailto:gechachin@gmail.com) · [LinkedIn](https://www.linkedin.com/in/getachewabebea/) · [GitHub](https://github.com/GetachewAbebe) · [Medium](https://medium.com/@getachewabebe)
