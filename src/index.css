@@ -11,6 +11,11 @@ html {
   scroll-padding-top: 4.5rem;
 }
 
+/* Stops the page scrolling behind an open case study */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   min-width: 320px;

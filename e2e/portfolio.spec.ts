@@ -69,6 +69,30 @@ test("the navigation marks the section in view", async ({ page, isMobile }) => {
   await expect(link).toHaveAttribute("aria-current", "location");
 });
 
+test("a case study opens, passes accessibility checks and closes", async ({ page }) => {
+  await revealAll(page);
+  const open = page.getByRole("button", { name: "Read case study for Contract Assistant AI" });
+  const dialog = page.getByRole("dialog", { name: "Contract Assistant AI" });
+  await expect(dialog).toBeHidden();
+
+  await open.click();
+  await expect(dialog.getByText("Problem", { exact: true })).toBeVisible();
+  await expect(dialog.getByRole("list", { name: "How it works" }).getByRole("listitem")).toHaveCount(5);
+  const results = await new AxeBuilder({ page })
+    .include("dialog[open]")
+    .withTags(["wcag2a", "wcag2aa"])
+    .analyze();
+  expect(results.violations.map((v) => v.id)).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(open).toBeFocused();
+
+  await open.click();
+  await dialog.getByRole("button", { name: "Close case study" }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test("the email address can be copied", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copy address" }).click();
@@ -99,12 +123,14 @@ test("the phone menu opens, and closes with Escape or a link", async ({ page, is
 });
 
 test("the CV downloads and images load", async ({ page }) => {
-  const [download] = await Promise.all([
-    page.waitForEvent("download"),
-    page.getByRole("link", { name: "Download CV" }).first().click(),
-  ]);
-  expect(download.suggestedFilename()).toBe("Getachew_Abebe_CV.pdf");
-  expect(await download.failure()).toBeNull();
+  for (const section of ["#home", "#contact"]) {
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.locator(section).getByRole("link", { name: "Download CV" }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe("Getachew_Abebe_CV.pdf");
+    expect(await download.failure()).toBeNull();
+  }
 
   await revealAll(page);
   for (const image of await page.getByRole("img").all()) {

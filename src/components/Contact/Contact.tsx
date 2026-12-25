@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { links, profile } from "../../data/portfolio";
+import { cvFile, links, profile } from "../../data/portfolio";
 import Section from "../Section/Section";
 
 export default function Contact() {
@@ -30,6 +30,13 @@ export default function Contact() {
           className="rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
         >
           {links.email}
+        </a>
+        <a
+          href={cvFile}
+          download
+          className="rounded-lg border border-white/25 px-6 py-3 font-semibold transition hover:border-cyan-400 hover:text-cyan-400"
+        >
+          Download CV
         </a>
         <button
           type="button"

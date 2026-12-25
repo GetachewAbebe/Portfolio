@@ -15,6 +15,7 @@ Add an entry to `caseStudies` in `src/data/portfolio.ts`:
 ```ts
 {
   title: "Project name",
+  summary: "One or two sentences for the card.",
   metric: "75%",
   metricLabel: "better context precision",
   problem: "What was hard, and why it mattered.",

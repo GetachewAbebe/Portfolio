@@ -102,6 +102,8 @@ export type Step = { label: string; note: string; conditional?: boolean };
 
 export type CaseStudy = {
   title: string;
+  /** Shown on the card; the rest appears in the case study. */
+  summary: string;
   metric: string;
   metricLabel: string;
   problem: string;
@@ -115,6 +117,8 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     title: "Document Intelligence Refinery",
+    summary:
+      "Extracts facts from complex PDFs and links each one to its place on the page. Vision models are used only when confidence is low.",
     metric: "~80%",
     metricLabel: "lower vision-model cost",
     problem:
@@ -133,6 +137,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     title: "Contract Assistant AI",
+    summary:
+      "Answers questions about legal documents from the retrieved clauses, using query transformation and multi-stage re-ranking.",
     metric: "75%",
     metricLabel: "better context precision",
     problem:
@@ -152,6 +158,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     title: "Athena, autonomous meeting participant",
+    summary:
+      "A browser agent that joins meetings, captures audio and returns structured decisions checked against the transcript.",
     metric: "<30 s",
     metricLabel: "transcription latency",
     problem: "Decisions made in a meeting are only useful if they are captured accurately and quickly.",
