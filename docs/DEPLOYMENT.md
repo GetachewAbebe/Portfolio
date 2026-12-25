@@ -1,19 +1,24 @@
 # Deployment
 
-The site is set up for GitHub Pages through `.github/workflows/ci.yml`. Pushes and pull requests are only checked. Publishing is a separate, manual step.
+The site is published to GitHub Pages at <https://getachewabebe.github.io/Portfolio/> by `.github/workflows/ci.yml`.
 
-## First time
+## Publish a change
 
-In the repository on GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+```bash
+git add -A
+git commit -m "Describe the change"
+git push
+```
 
-## Publish
+Every push to `main` runs the checks and, if they all pass, publishes the site. It takes about two minutes. If a check fails, the live site stays as it was.
 
-1. Push to `main`.
-2. Open **Actions > CI** and choose **Run workflow** on `main`.
+Pull requests are checked but not published, so their deploy job shows as skipped.
 
-The site is deployed only if every check passes. Its address appears on the finished run, normally <https://getachewabebe.github.io/Portfolio/>.
+To publish again without a change, open **Actions > CI** and choose **Run workflow** on `main`.
 
-To publish on every push instead, change both `github.event_name == 'workflow_dispatch'` conditions in the workflow to `github.event_name != 'pull_request'`.
+## Setting up a new repository
+
+In the repository on GitHub, open **Settings > Pages** and set **Source** to **GitHub Actions**. This is already done for this one.
 
 ## Other hosts
 
