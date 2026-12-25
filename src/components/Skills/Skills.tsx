@@ -1,18 +1,17 @@
 import { skillGroups } from "../../data/portfolio";
 import Section from "../Section/Section";
-import TagList from "../Section/TagList";
 
 export default function Skills() {
   return (
     <Section id="skills" title="Stack">
-      <div className="grid md:grid-cols-2 gap-x-16 gap-y-10">
+      <dl className="space-y-6">
         {skillGroups.map(({ title, items }) => (
-          <div key={title}>
-            <h3 className="mb-4 text-xl font-semibold">{title}</h3>
-            <TagList items={items} />
+          <div key={title} className="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-8">
+            <dt className="font-semibold">{title}</dt>
+            <dd className="leading-relaxed text-gray-400">{items.join(", ")}</dd>
           </div>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }

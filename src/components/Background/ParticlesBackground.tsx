@@ -4,7 +4,7 @@ const LINK_DISTANCE = 130;
 
 type Particle = { x: number; y: number; vx: number; vy: number };
 
-/** Slow-moving linked dots behind the page. Stays still for visitors who prefer reduced motion. */
+/** Slow-moving linked dots behind the hero. Pauses off screen. Stays still for visitors who prefer reduced motion. */
 export default function ParticlesBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -18,6 +18,7 @@ export default function ParticlesBackground() {
     let width = 0;
     let height = 0;
     let frame = 0;
+    let visible = true;
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
@@ -53,15 +54,15 @@ export default function ParticlesBackground() {
 
     const start = () => {
       cancelAnimationFrame(frame);
-      if (reducedMotion.matches) draw();
+      if (reducedMotion.matches || !visible) draw();
       else frame = requestAnimationFrame(tick);
     };
 
     const resize = () => {
       const previousWidth = width;
       const ratio = window.devicePixelRatio || 1;
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -80,15 +81,25 @@ export default function ParticlesBackground() {
 
     resize();
     window.addEventListener("resize", resize);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      start();
+    });
+    observer.observe(canvas);
     reducedMotion.addEventListener("change", start);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
       window.removeEventListener("resize", resize);
       reducedMotion.removeEventListener("change", start);
     };
   }, []);
 
   return (
-    <canvas ref={canvasRef} aria-hidden="true" className="fixed inset-0 h-full w-full pointer-events-none" />
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-60"
+    />
   );
 }

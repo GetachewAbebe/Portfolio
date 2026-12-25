@@ -1,26 +1,35 @@
 # Updating content
 
-| To change                                                | Edit                           |
-| -------------------------------------------------------- | ------------------------------ |
-| About, skills, projects, jobs, education, results, links | `src/data/portfolio.ts`        |
-| Headline, introduction and key numbers                   | `src/components/Hero/Hero.tsx` |
-| Photo                                                    | `public/profile.png` (square)  |
-| CV                                                       | `public/Getachew_Abebe_CV.pdf` |
-| Page title and search description                        | `index.html`                   |
+| To change                                                                       | Edit                                                                                            |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Name, headline, introduction, projects, jobs, education, skills, results, links | `src/data/portfolio.ts`                                                                         |
+| Page title, search description and structured data                              | `index.html`                                                                                    |
+| CV                                                                              | `public/Getachew_Abebe_CV.pdf`                                                                  |
+| Photo                                                                           | `assets/profile.png` is the original; the site uses `public/profile.webp` (square, about 640px) |
+| Link preview image                                                              | `scripts/og-image.mjs`, then run `npm run images`                                               |
 
-## Add a project
+## Add a case study
 
-Add an entry to `projects` in `src/data/portfolio.ts`:
+Add an entry to `caseStudies` in `src/data/portfolio.ts`:
 
 ```ts
 {
   title: "Project name",
-  text: "What it does, in one or two sentences.",
-  result: "75% better context precision", // optional
+  metric: "75%",
+  metricLabel: "better context precision",
+  problem: "What was hard, and why it mattered.",
+  approach: "What you built, and the key decision behind it.",
+  result: "What changed, with the number.",
+  steps: [
+    { label: "Question", note: "in plain language" },
+    { label: "Fallback", note: "only when needed", conditional: true }, // drawn dashed
+  ],
   tech: ["Python", "LangGraph"],
   code: "https://github.com/...", // optional
 },
 ```
+
+Four or five steps fit best. Projects without a measured result belong in `moreProjects`.
 
 ## Keep the CV in step
 

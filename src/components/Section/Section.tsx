@@ -4,25 +4,27 @@ import { motion } from "framer-motion";
 type Props = {
   id: string;
   title: string;
-  intro?: string;
   children: ReactNode;
 };
 
-export default function Section({ id, title, intro, children }: Props) {
+/** A page section. On wide screens the title stays in view beside its content. */
+export default function Section({ id, title, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="px-6 py-16 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-white/10 px-6 py-16 lg:py-24">
       <motion.div
-        className="max-w-7xl mx-auto"
-        initial={{ opacity: 0, y: 24 }}
+        className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12"
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
       >
-        <h2 id={`${id}-title`} className="text-3xl sm:text-4xl font-bold">
+        <h2
+          id={`${id}-title`}
+          className="self-start text-2xl font-semibold tracking-tight lg:sticky lg:top-28"
+        >
           {title}
         </h2>
-        {intro && <p className="mt-4 max-w-2xl text-lg text-gray-400">{intro}</p>}
-        <div className="mt-10">{children}</div>
+        <div className="min-w-0">{children}</div>
       </motion.div>
     </section>
   );

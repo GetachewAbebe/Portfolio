@@ -11,9 +11,18 @@ export const links = {
   medium: "https://medium.com/@getachewabebe",
 };
 
+export const profile = {
+  name: "Getachew Abebe",
+  role: "AI Engineer · Addis Ababa, Ethiopia",
+  headline: "Building intelligent systems for finance, fraud detection and enterprise AI.",
+  intro:
+    "I'm currently with Relevance Lab, delivering AI solutions for EthSwitch: an agentic assistant for billing and lending platforms, workflow automation and real-time fraud detection.",
+  availability: "Open to AI/ML roles and research collaborations",
+};
+
 export const about = [
   "I build AI systems that have to be right: assistants that answer from real documentation, agents that call tools within strict limits, and pipelines that show where every extracted fact came from.",
-  "I'm currently an AI Engineer with Relevance Lab, delivering AI solutions for EthSwitch in Addis Ababa. My background spans 11+ years in AI and software, from agricultural data systems and computer vision research to production RAG and fraud detection.",
+  "I've worked in AI and software for 11+ years, moving from agricultural data systems and computer vision research to production RAG and fraud detection. I hold an MSc in Information Systems from Addis Ababa University.",
 ];
 
 export const focusAreas = [
@@ -89,44 +98,88 @@ export const skillGroups = [
   },
 ];
 
-export const featuredProject = {
-  title: "Heritage Short, an AI film pipeline",
-  text: "Turns a storyboard into a narrated Amharic short film using AI-generated images, speech and music. It regenerates only what changed, recovers from crashes without repeating work, and logs the cost of every model call.",
-  tech: ["Python", "Gemini TTS", "FLUX.2", "ACE-Step", "FFmpeg"],
-  image: "./heritage-short.jpg",
-  imageAlt: "AI-generated frame from the film: a smiling Ethiopian grandmother",
-  code: "https://github.com/GetachewAbebe/AI_Content_Generation",
-  film: "https://github.com/GetachewAbebe/AI_Content_Generation/blob/main/outputs/final/film.horizontal.mp4",
-};
+export type Step = { label: string; note: string; conditional?: boolean };
 
-export type Project = {
+export type CaseStudy = {
   title: string;
-  text: string;
-  result?: string;
+  metric: string;
+  metricLabel: string;
+  problem: string;
+  approach: string;
+  result: string;
+  steps: Step[];
   tech: string[];
   code?: string;
 };
 
-export const projects: Project[] = [
+export const caseStudies: CaseStudy[] = [
   {
     title: "Document Intelligence Refinery",
-    text: "Extracts facts from complex PDFs and links each one to its place on the page. Vision models are used only when confidence is low.",
-    result: "~80% lower vision-model cost",
+    metric: "~80%",
+    metricLabel: "lower vision-model cost",
+    problem:
+      "Vision models can read complex PDFs, but running one on everything is expensive, and a fact is hard to trust when you can't see where it came from.",
+    approach:
+      "Fast, low-cost extraction goes first. A confidence check sends only uncertain extractions to a vision model, and hierarchical PageIndex traversal finds the right part of the document.",
+    result: "Vision-model processing cost fell by about 80%, and every fact links to its place on the page.",
+    steps: [
+      { label: "Complex PDF", note: "text, tables, scans" },
+      { label: "Fast extraction", note: "low cost" },
+      { label: "Confidence check", note: "is this reliable?" },
+      { label: "Vision model", note: "only if confidence is low", conditional: true },
+      { label: "Fact with source", note: "linked to the page" },
+    ],
     tech: ["Python", "LangGraph", "ChromaDB", "Vision VLMs"],
   },
   {
     title: "Contract Assistant AI",
-    text: "Answers questions about legal documents from the retrieved clauses, using query transformation and multi-stage re-ranking.",
-    result: "75% better context precision",
+    metric: "75%",
+    metricLabel: "better context precision",
+    problem:
+      "Answers about a contract have to come from its actual clauses, so finding the right ones matters more than fluent writing.",
+    approach:
+      "Each question is transformed into a better search query, matched against a Pinecone index, then re-ranked in several stages before the model answers.",
+    result: "Context precision improved by 75%, with answers grounded in the retrieved clauses.",
+    steps: [
+      { label: "Question", note: "in plain language" },
+      { label: "Query transformation", note: "a better search" },
+      { label: "Vector search", note: "Pinecone" },
+      { label: "Re-ranking", note: "multiple stages" },
+      { label: "Grounded answer", note: "from real clauses" },
+    ],
     tech: ["LangChain", "Pinecone", "RAG"],
     code: "https://github.com/GetachewAbebe/Legal_Contract_Advisor_RAG_AI",
   },
   {
     title: "Athena, autonomous meeting participant",
-    text: "A browser agent that joins meetings, captures audio and returns structured decisions checked against the transcript.",
-    result: "Under 30 s transcription latency",
+    metric: "<30 s",
+    metricLabel: "transcription latency",
+    problem: "Decisions made in a meeting are only useful if they are captured accurately and quickly.",
+    approach:
+      "A containerized browser agent joins the call and captures lossless audio, splitting it by voice activity. Pydantic validation checks the extracted decisions against the transcript.",
+    result: "Transcription in under 30 seconds, delivered as structured decision matrices.",
+    steps: [
+      { label: "Join meeting", note: "Playwright in Docker" },
+      { label: "Capture audio", note: "lossless" },
+      { label: "Split by voice", note: "activity detection" },
+      { label: "Transcribe", note: "under 30 seconds" },
+      { label: "Validated decisions", note: "checked against transcript" },
+    ],
     tech: ["Playwright", "Docker", "GCP", "Pydantic"],
   },
+];
+
+export const film = {
+  title: "Heritage Short, an AI film pipeline",
+  text: "Turns a storyboard into a narrated Amharic short film using AI-generated images, speech and music. It regenerates only what changed, recovers from crashes without repeating work, and logs the cost of every model call.",
+  tech: ["Python", "Gemini TTS", "FLUX.2", "ACE-Step", "FFmpeg"],
+  image: "./heritage-short.webp",
+  imageAlt: "AI-generated frame from the film: a smiling Ethiopian grandmother",
+  code: "https://github.com/GetachewAbebe/AI_Content_Generation",
+  video: "https://github.com/GetachewAbebe/AI_Content_Generation/blob/main/outputs/final/film.horizontal.mp4",
+};
+
+export const moreProjects = [
   {
     title: "Agentic platform assistant",
     text: "Answers questions about billing and lending platforms, combining hybrid RAG with read-only tools for transaction status, biller lookups and dispute tracking.",
@@ -149,6 +202,7 @@ export const jobs = [
     role: "AI Engineer / Data Scientist",
     company: "Relevance Lab (client: EthSwitch)",
     period: "Apr 2026 – Present",
+    tech: ["LangGraph", "RAG", "n8n", "REST APIs", "Docker", "LightGBM", "ONNX"],
     type: "Contract",
     highlights: [
       "Architected a LangGraph assistant for the Central Billing and Shared Lending Platforms, combining hybrid RAG with secure, read-only tool calls.",
@@ -161,6 +215,7 @@ export const jobs = [
     role: "AI Engineer",
     company: "DeepLearningIntelligence",
     period: "Apr 2025 – Sep 2025",
+    tech: ["Playwright", "Docker", "Pydantic", "RAG", "Tavus", "ElevenLabs"],
     type: "Remote contract",
     highlights: [
       "Architected Project Athena, a containerized browser agent that captures lossless meeting audio and validates its output against the transcript.",
@@ -171,6 +226,7 @@ export const jobs = [
     role: "AI Researcher",
     company: "BETiN",
     period: "Apr 2022 – Mar 2026",
+    tech: ["Python", "LangChain", "LLMs", "Computer Vision"],
     type: "Full time",
     highlights: [
       "Engineered a customer feedback engine for topic modeling, sentiment classification and root-cause extraction with LangChain and LLMs.",
@@ -181,6 +237,7 @@ export const jobs = [
     role: "Junior AI Researcher",
     company: "BETiN",
     period: "Apr 2017 – Sep 2019",
+    tech: ["Python", "OpenCV", "Computer Vision"],
     type: "Full time",
     highlights: [
       "Prepared balanced image datasets across 30+ crop disease categories with OpenCV augmentation pipelines.",
@@ -191,6 +248,7 @@ export const jobs = [
     role: "Software Engineer",
     company: "MiNT",
     period: "Apr 2015 – Mar 2017",
+    tech: ["Scikit-learn", "SQL", "Tableau"],
     type: "Full time",
     highlights: [
       "Built a scikit-learn tool that predicts crop yields from rainfall, soil temperature and past harvest records.",

@@ -1,12 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const sections = ["About", "Stack", "Projects", "Experience", "Contact"];
+const sections = ["Projects", "Experience", "About", "Stack", "Contact"];
 let errors: string[] = [];
 
 /** Scrolls through the page so every section has faded in and lazy images have loaded. */
 async function revealAll(page: Page) {
-  for (const section of await page.locator("main > section").all()) {
+  for (const section of await page.locator("main > section[aria-labelledby]").all()) {
     await section.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     const content = section.locator("> div");
     await expect(content).toHaveCSS("opacity", "1");
@@ -28,16 +28,16 @@ test.afterEach(() => {
 
 test("introduces Getachew and shows every section", async ({ page }) => {
   await expect(page).toHaveTitle("Getachew Abebe | AI Engineer");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Building Intelligent Systems");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Getachew Abebe");
   await revealAll(page);
-  for (const name of [...sections, "Key results"]) {
+  for (const name of sections) {
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeVisible();
   }
 });
 
 test("content is in the HTML before JavaScript runs", async ({ request }) => {
   const html = await (await request.get("./")).text();
-  expect(html).toContain("Building Intelligent Systems");
+  expect(html).toContain("Building intelligent systems for finance");
   expect(html).toContain("Document Intelligence Refinery");
   expect(html).toContain("Relevance Lab");
   expect(html).toContain('href="mailto:gechachin@gmail.com"');
@@ -47,8 +47,8 @@ test("every section is visible with JavaScript off", async ({ browser, baseURL }
   const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await context.newPage();
   await page.goto("./");
-  const content = page.locator("main > section:not(#home) > div");
-  await expect(content).toHaveCount(6);
+  const content = page.locator("main > section[aria-labelledby] > div");
+  await expect(content).toHaveCount(5);
   for (const section of await content.all()) await expect(section).toHaveCSS("opacity", "1");
   await context.close();
 });
@@ -59,6 +59,28 @@ test("navigation links scroll to their sections", async ({ page, isMobile }) => 
     await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
     await expect(page.getByRole("heading", { level: 2, name, exact: true })).toBeInViewport();
   }
+});
+
+test("the navigation marks the section in view", async ({ page, isMobile }) => {
+  test.skip(isMobile, "the phone menu closes after each choice");
+  const link = page.getByRole("navigation").getByRole("link", { name: "Experience" });
+  await expect(link).not.toHaveAttribute("aria-current");
+  await link.click();
+  await expect(link).toHaveAttribute("aria-current", "location");
+});
+
+test("the email address can be copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.getByRole("button", { name: "Copy address" }).click();
+  await expect(page.getByRole("status")).toHaveText("Email address copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("gechachin@gmail.com");
+});
+
+test("the link preview image exists at its published address", async ({ page, request }) => {
+  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(image).toContain("https://getachewabebe.github.io/Portfolio/");
+  const response = await request.get(image!.replace("https://getachewabebe.github.io/Portfolio/", "./"));
+  expect(response.headers()["content-type"]).toBe("image/png");
 });
 
 test("the phone menu opens, and closes with Escape or a link", async ({ page, isMobile }) => {

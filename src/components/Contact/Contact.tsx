@@ -1,53 +1,47 @@
-import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa6";
-import { HiOutlineMail } from "react-icons/hi";
-import { cvFile, links } from "../../data/portfolio";
+import { useState } from "react";
+import { links, profile } from "../../data/portfolio";
 import Section from "../Section/Section";
 
-const profiles = [
-  { label: "LinkedIn", href: links.linkedin, Icon: FaLinkedin },
-  { label: "GitHub", href: links.github, Icon: FaGithub },
-  { label: "Medium", href: links.medium, Icon: FaMedium },
-];
-
 export default function Contact() {
+  const [status, setStatus] = useState("");
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(links.email);
+      setStatus("Email address copied");
+    } catch {
+      setStatus("Couldn't copy. Please select the address instead.");
+    }
+  };
+
   return (
-    <Section
-      id="contact"
-      title="Contact"
-      intro="I'm open to AI/ML roles and research collaborations. Email is the best way to reach me."
-    >
-      <div className="flex flex-col sm:flex-row gap-4">
+    <Section id="contact" title="Contact">
+      <p className="text-2xl leading-snug font-semibold tracking-tight text-balance sm:text-3xl">
+        {profile.availability}.
+      </p>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-400">
+        Whether it's a role, a research idea or a RAG system that needs building, email is the quickest way to
+        reach me.
+      </p>
+
+      <div className="mt-8 flex flex-wrap items-center gap-4">
         <a
           href={`mailto:${links.email}`}
-          className="inline-flex items-center justify-center gap-3 rounded-xl bg-cyan-500 px-6 py-4 font-semibold text-slate-950 hover:bg-cyan-400 transition"
+          className="rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
         >
-          <HiOutlineMail className="text-xl" aria-hidden="true" />
           {links.email}
         </a>
-        <a
-          href={cvFile}
-          download
-          className="rounded-xl border border-cyan-500 px-6 py-4 text-center hover:bg-cyan-500/10 transition"
+        <button
+          type="button"
+          onClick={copyEmail}
+          className="cursor-pointer rounded-lg border border-white/25 px-6 py-3 font-semibold transition hover:border-cyan-400 hover:text-cyan-400"
         >
-          Download CV
-        </a>
+          Copy address
+        </button>
+        <p role="status" className="text-gray-300">
+          {status}
+        </p>
       </div>
-
-      <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-        {profiles.map(({ label, href, Icon }) => (
-          <li key={label}>
-            <a
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-gray-300 hover:text-cyan-400 transition"
-            >
-              <Icon className="text-xl" aria-hidden="true" />
-              {label}
-            </a>
-          </li>
-        ))}
-      </ul>
     </Section>
   );
 }

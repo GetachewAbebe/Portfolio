@@ -6,21 +6,26 @@ The portfolio is a static single-page site. There is no backend: the build produ
 
 `src/main.tsx` mounts `src/App.tsx`, which lays out the page in order:
 
-| Component             | Role                                                 |
-| --------------------- | ---------------------------------------------------- |
-| `ParticlesBackground` | fixed canvas behind the page                         |
-| `Navbar`              | fixed navigation, with a menu button below 768px     |
-| `Hero`                | headline, main actions and key numbers               |
-| `About` to `Contact`  | one component per section, each wrapped in `Section` |
-| `Footer`              | copyright and a link back to the top                 |
+| Component                                  | Role                                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------------------- |
+| `Navbar`                                   | fixed navigation that marks the section in view, with a menu button below 768px |
+| `Hero`                                     | name, headline, main actions and profile links, over `ParticlesBackground`      |
+| `Achievements`                             | four measured results                                                           |
+| `Projects`                                 | three case studies, the film project, then shorter entries                      |
+| `Experience`, `About`, `Skills`, `Contact` | the remaining sections                                                          |
+| `Footer`                                   | copyright and profile links                                                     |
 
-`Section` gives every section the same spacing, heading and fade-in, and sets the `id` that navigation links point to.
+`Section` gives the titled sections the same layout and fade-in, and sets the `id` that navigation links point to. On wide screens its title stays in view beside the content.
 
 ## Decisions
 
 **Prerendered HTML.** `npm run build` also renders the app to HTML (`src/entry-server.tsx`) and writes it into `dist/index.html` (`scripts/prerender.mjs`). Search engines and link previews get the full content without running JavaScript, and React then takes over the existing HTML in the browser. Components must therefore render without `window` or `document`; use those only inside effects and event handlers.
 
-**Content in a typed file.** Section text lives in `src/data/portfolio.ts`, so updating a job or project does not touch layout code, and TypeScript catches missing fields. The hero is the exception: its headline is part of its design.
+**Evidence before description.** Results come straight after the introduction, and the main projects are case studies (problem, approach, result and a diagram) rather than a grid of cards. Visitors who only skim still see what the work achieved.
+
+**Content in a typed file.** Text lives in `src/data/portfolio.ts`, so updating a job or project does not touch layout code, and TypeScript catches missing fields.
+
+**Diagrams as HTML.** `Pipeline` draws each case study's steps as an ordered list, so they reflow on phones and can be read by screen readers.
 
 **A hand-written particle background.** `react-tsparticles` is deprecated and made `npm ci` fail. A small canvas component does the same job with no dependency.
 
@@ -32,4 +37,4 @@ The portfolio is a static single-page site. There is no backend: the build produ
 
 ## Testing
 
-The Playwright tests in `e2e/` run against the production build, in desktop and phone layouts. They cover navigation, the phone menu, the CV download, images, the prerendered HTML, the page with JavaScript off, a 320px layout and WCAG 2.2 AA rules. Any browser console error fails a test.
+The Playwright tests in `e2e/` run against the production build, in desktop and phone layouts. They cover navigation, the phone menu, copying the email address, the CV download, images, the link preview image, the prerendered HTML, the page with JavaScript off, a 320px layout and WCAG 2.2 AA rules. Any browser console error fails a test.

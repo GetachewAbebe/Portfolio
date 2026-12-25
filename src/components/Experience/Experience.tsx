@@ -1,39 +1,53 @@
-import { education, jobs } from "../../data/portfolio";
+import { cvFile, education, jobs } from "../../data/portfolio";
 import Section from "../Section/Section";
+import TagList from "../Section/TagList";
 
 export default function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <ol className="space-y-12">
-        {jobs.map(({ role, company, period, type, highlights }) => (
-          <li key={role + period} className="grid lg:grid-cols-[16rem_1fr] gap-3 lg:gap-8">
-            <div className="text-gray-400">
-              <p className="font-medium text-gray-200">{period}</p>
-              <p>{type}</p>
+      <ol className="space-y-14">
+        {jobs.map(({ role, company, period, type, tech, highlights }) => (
+          <li key={role + period}>
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+              <h3 className="text-xl font-semibold tracking-tight">{role}</h3>
+              <p className="shrink-0 text-gray-400">{period}</p>
             </div>
-            <div className="border-l-2 border-cyan-400/30 pl-6">
-              <h3 className="text-xl font-semibold">{role}</h3>
-              <p className="text-cyan-400">{company}</p>
-              <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed text-gray-400 marker:text-cyan-400/60">
-                {highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </div>
+            <p className="mt-1 text-gray-300">
+              <span className="text-cyan-400">{company}</span>, {type.toLowerCase()}
+            </p>
+            <ul className="mt-4 mb-5 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed text-gray-400 marker:text-gray-600">
+              {highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+            <TagList items={tech} />
           </li>
         ))}
       </ol>
 
-      <h3 className="mt-20 mb-8 text-2xl font-bold">Education and training</h3>
-      <ul className="grid md:grid-cols-3 gap-8">
+      <h3 className="mt-20 text-xl font-semibold tracking-tight">Education and training</h3>
+      <ul className="mt-6 space-y-5">
         {education.map(({ title, school, period }) => (
-          <li key={title}>
-            <p className="text-lg font-semibold">{title}</p>
-            <p className="mt-1 text-cyan-400">{school}</p>
-            <p className="mt-1 text-gray-400">{period}</p>
+          <li
+            key={title}
+            className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+          >
+            <p>
+              <span className="font-medium">{title}</span>
+              <span className="block text-gray-400">{school}</span>
+            </p>
+            <p className="shrink-0 text-gray-400">{period}</p>
           </li>
         ))}
       </ul>
+
+      <a
+        href={cvFile}
+        download
+        className="mt-12 inline-block font-medium text-cyan-400 underline decoration-cyan-400/40 underline-offset-4 transition hover:decoration-cyan-400"
+      >
+        Download the full CV (PDF)
+      </a>
     </Section>
   );
 }

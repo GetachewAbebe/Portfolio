@@ -1,71 +1,65 @@
-import { cvFile } from "../../data/portfolio";
+import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa6";
+import { cvFile, links, profile } from "../../data/portfolio";
+import ParticlesBackground from "../Background/ParticlesBackground";
 
-const stats = [
-  { value: "11+", label: "Years in AI & software" },
-  { value: "5", label: "Roles" },
-  { value: "30+", label: "Technologies" },
-  { value: "7", label: "Projects" },
+const profiles = [
+  { label: "LinkedIn", href: links.linkedin, Icon: FaLinkedin },
+  { label: "GitHub", href: links.github, Icon: FaGithub },
+  { label: "Medium", href: links.medium, Icon: FaMedium },
 ];
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-28 pb-16">
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-        {/* Left Side */}
-        <div className="flex justify-center">
-          <div className="relative">
-            <div className="absolute inset-0 bg-cyan-500 blur-3xl opacity-20 rounded-full"></div>
+    <section id="home" className="relative px-6 pt-28 pb-16 lg:pt-40 lg:pb-24">
+      <ParticlesBackground />
 
-            <img
-              src="./profile.png"
-              alt="Getachew Abebe"
-              className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full object-cover border-4 border-cyan-400 shadow-2xl"
-            />
-          </div>
-        </div>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_20rem] lg:gap-16">
+        <img
+          src="./profile.webp"
+          alt="Getachew Abebe"
+          width={640}
+          height={640}
+          fetchPriority="high"
+          className="h-32 w-32 rounded-full border-2 border-cyan-400 object-cover sm:h-40 sm:w-40 lg:order-last lg:h-80 lg:w-80"
+        />
 
-        {/* Right Side */}
         <div>
-          <p className="text-cyan-400 text-lg mb-4">AI Engineer · Addis Ababa, Ethiopia</p>
-
-          <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-6">
-            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
-              Building Intelligent Systems
-            </span>
-            <br />
-            for Finance, Fraud Detection, and Enterprise AI.
-          </h1>
-
-          <p className="text-gray-400 text-lg sm:text-xl leading-relaxed mb-10">
-            AI Engineer specializing in Machine Learning, Data Engineering, MLOps, Generative AI, Fraud
-            Analytics, and Intelligent Financial Systems.
+          <p className="text-cyan-400">{profile.role}</p>
+          <h1 className="mt-3 text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">{profile.name}</h1>
+          <p className="mt-5 max-w-2xl text-2xl leading-snug text-balance text-gray-100 sm:text-3xl">
+            {profile.headline}
           </p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-gray-400">{profile.intro}</p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
               href="#projects"
-              className="px-8 py-4 rounded-xl text-center font-semibold text-slate-950 bg-cyan-500 hover:bg-cyan-400 transition"
+              className="rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300"
             >
-              View Projects
+              View projects
             </a>
-
             <a
               href={cvFile}
               download
-              className="px-8 py-4 rounded-xl text-center border border-cyan-500 hover:bg-cyan-500/10 transition"
+              className="rounded-lg border border-white/25 px-6 py-3 font-semibold transition hover:border-cyan-400 hover:text-cyan-400"
             >
               Download CV
             </a>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12">
-            {stats.map(({ value, label }) => (
-              <div key={label}>
-                <p className="text-3xl font-bold text-cyan-400">{value}</p>
-                <p className="text-gray-400">{label}</p>
-              </div>
-            ))}
+            <ul className="-ml-3 flex gap-1 sm:ml-0">
+              {profiles.map(({ label, href, Icon }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${label} (opens in a new tab)`}
+                    className="block p-3 text-xl text-gray-300 transition hover:text-cyan-400"
+                  >
+                    <Icon aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

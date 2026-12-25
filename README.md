@@ -2,10 +2,13 @@
 
 My portfolio as an AI Engineer: selected projects, measured results, experience and contact details, in a fast, accessible single-page site.
 
-![The portfolio's opening screen: portrait, headline and key numbers](docs/images/desktop.png)
+**Live:** <https://getachewabebe.github.io/Portfolio/>
+
+![The portfolio's opening screen: name, headline, portrait and key results](docs/images/desktop.png)
 
 ## Highlights
 
+- **Case studies** that show the problem, approach, measured result and a diagram of how each system works
 - **Responsive** from 320px phones to wide desktops, with a dedicated phone menu
 - **Accessible:** automated WCAG 2.2 AA checks, keyboard support and reduced-motion support
 - **Content kept apart from code:** projects, jobs and skills live in one typed file
@@ -54,6 +57,7 @@ The first test run needs a browser: `npx playwright install chromium`.
 src/
   components/   one folder per section, plus shared Section and TagList
   data/         portfolio.ts, the site's content
+assets/         original photo
 public/         photo, CV and other static files
 e2e/            Playwright tests
 scripts/        build-time prerendering
