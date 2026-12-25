@@ -2,6 +2,7 @@ import { links, profile } from "../../data/portfolio";
 
 const year = new Date().getFullYear();
 const profiles = [
+  { label: "Online CV", href: links.cv },
   { label: "LinkedIn", href: links.linkedin },
   { label: "GitHub", href: links.github },
   { label: "Medium", href: links.medium },

@@ -93,6 +93,18 @@ test("a case study opens, passes accessibility checks and closes", async ({ page
   await expect(dialog).toBeHidden();
 });
 
+test("Experience and the footer link to the online CV", async ({ page }) => {
+  const url = "https://getachewabebe.github.io/Curriculum_Vitae/";
+  await expect(page.locator("#experience").getByRole("link", { name: /^See the full CV/ })).toHaveAttribute(
+    "href",
+    url,
+  );
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: /^Online CV/ })).toHaveAttribute(
+    "href",
+    url,
+  );
+});
+
 test("the email address can be copied", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copy address" }).click();

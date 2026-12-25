@@ -1,10 +1,18 @@
-import { education, jobs } from "../../data/portfolio";
+import { education, jobs, links } from "../../data/portfolio";
 import Section from "../Section/Section";
 import TagList from "../Section/TagList";
+import TextLink from "../Section/TextLink";
 
 export default function Experience() {
   return (
     <Section id="experience" title="Experience">
+      <p className="-mt-4 mb-12 text-lg text-gray-400">
+        The highlights of each role.{" "}
+        <TextLink href={links.cv} about="full work history">
+          See the full CV
+        </TextLink>
+      </p>
+
       <ol>
         {jobs.map(({ role, company, period, type, tech, highlights }) => {
           const current = period.endsWith("Present");

@@ -5,6 +5,7 @@
 export const cvFile = "./Getachew_Abebe_CV.pdf";
 
 export const links = {
+  cv: "https://getachewabebe.github.io/Curriculum_Vitae/",
   email: "gechachin@gmail.com",
   linkedin: "https://www.linkedin.com/in/getachewabebea/",
   github: "https://github.com/GetachewAbebe",
