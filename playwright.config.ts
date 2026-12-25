@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Not Vite's default 4173, so another project's preview server is never tested by mistake.
-const baseURL = "http://localhost:4180/";
+// Served under /Portfolio/, as on GitHub Pages, so links that only work at a domain root fail the tests.
+// Not Vite's default port 4173, so another project's preview server is never tested by mistake.
+const baseURL = "http://localhost:4180/Portfolio/";
 
 export default defineConfig({
   testDir: "e2e",
@@ -15,7 +16,7 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npx vite preview --port 4180 --strictPort",
+    command: "npx vite preview --base /Portfolio/ --port 4180 --strictPort",
     url: baseURL,
   },
 });

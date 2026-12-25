@@ -1,7 +1,8 @@
 // All section content lives here. Edit this file to update the site.
 // Source: Curriculum_Vitae/src/data/cv.json and the GitHub profile README.
 
-export const cvFile = `${import.meta.env.BASE_URL}Getachew_Abebe_CV.pdf`;
+// Files in public/ need "./" addresses, so they work under /Portfolio/ on GitHub Pages.
+export const cvFile = "./Getachew_Abebe_CV.pdf";
 
 export const links = {
   email: "gechachin@gmail.com",
@@ -92,7 +93,7 @@ export const featuredProject = {
   title: "Heritage Short, an AI film pipeline",
   text: "Turns a storyboard into a narrated Amharic short film using AI-generated images, speech and music. It regenerates only what changed, recovers from crashes without repeating work, and logs the cost of every model call.",
   tech: ["Python", "Gemini TTS", "FLUX.2", "ACE-Step", "FFmpeg"],
-  image: `${import.meta.env.BASE_URL}heritage-short.jpg`,
+  image: "./heritage-short.jpg",
   imageAlt: "AI-generated frame from the film: a smiling Ethiopian grandmother",
   code: "https://github.com/GetachewAbebe/AI_Content_Generation",
   film: "https://github.com/GetachewAbebe/AI_Content_Generation/blob/main/outputs/final/film.horizontal.mp4",

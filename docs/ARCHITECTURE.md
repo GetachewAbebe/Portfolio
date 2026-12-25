@@ -24,7 +24,7 @@ The portfolio is a static single-page site. There is no backend: the build produ
 
 **A hand-written particle background.** `react-tsparticles` is deprecated and made `npm ci` fail. A small canvas component does the same job with no dependency.
 
-**Relative asset URLs.** `base: "./"` in `vite.config.ts` lets one build work at a domain root and under `/Portfolio/` on GitHub Pages. Files from `public/` are referenced through `import.meta.env.BASE_URL`.
+**Relative asset URLs.** `base: "./"` in `vite.config.ts` lets one build work at a domain root and under `/Portfolio/` on GitHub Pages. Refer to files from `public/` as `./file.png`, not `/file.png` or `import.meta.env.BASE_URL`: the prerender step turns both into root addresses, which break under `/Portfolio/`. The tests serve the site under `/Portfolio/` to catch this.
 
 **Self-hosted font.** Inter is bundled with the site, so visitors make no request to a font service.
 

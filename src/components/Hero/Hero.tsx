@@ -17,7 +17,7 @@ export default function Hero() {
             <div className="absolute inset-0 bg-cyan-500 blur-3xl opacity-20 rounded-full"></div>
 
             <img
-              src={`${import.meta.env.BASE_URL}profile.png`}
+              src="./profile.png"
               alt="Getachew Abebe"
               className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full object-cover border-4 border-cyan-400 shadow-2xl"
             />
