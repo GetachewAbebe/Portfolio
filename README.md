@@ -21,7 +21,7 @@ My portfolio as an AI Engineer: selected projects, measured results, experience 
 | Area      | Tools                                  |
 | --------- | -------------------------------------- |
 | UI        | React 19, TypeScript, Tailwind CSS 4   |
-| Animation | Framer Motion, Canvas API              |
+| Animation | CSS scroll animations, Canvas API      |
 | Build     | Vite 8                                 |
 | Quality   | Playwright, axe-core, Oxlint, Prettier |
 | Delivery  | GitHub Actions, GitHub Pages           |

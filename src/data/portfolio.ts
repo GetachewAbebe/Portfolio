@@ -139,19 +139,19 @@ export const caseStudies: CaseStudy[] = [
   {
     title: "Contract Assistant AI",
     summary:
-      "Answers questions about legal documents from the retrieved clauses, using query transformation and multi-stage re-ranking.",
+      "Answers questions about legal documents from the retrieved clauses, using query transformation and re-ranking.",
     metric: "75%",
     metricLabel: "better context precision",
     problem:
       "Answers about a contract have to come from its actual clauses, so finding the right ones matters more than fluent writing.",
     approach:
-      "Each question is transformed into a better search query, matched against a Pinecone index, then re-ranked in several stages before the model answers.",
+      "Each question is rewritten as several search queries and matched against a Pinecone index. A cross-encoder then re-ranks the results, and only the best clauses reach the model.",
     result: "Context precision improved by 75%, with answers grounded in the retrieved clauses.",
     steps: [
       { label: "Question", note: "in plain language" },
-      { label: "Query transformation", note: "a better search" },
+      { label: "Query transformation", note: "several rewordings" },
       { label: "Vector search", note: "Pinecone" },
-      { label: "Re-ranking", note: "multiple stages" },
+      { label: "Re-ranking", note: "best clauses first" },
       { label: "Grounded answer", note: "from real clauses" },
     ],
     tech: ["LangChain", "Pinecone", "RAG"],
@@ -188,17 +188,21 @@ export const film = {
   video: "https://github.com/GetachewAbebe/AI_Content_Generation/blob/main/outputs/final/film.horizontal.mp4",
 };
 
-export const moreProjects = [
-  {
-    title: "Agentic platform assistant",
-    text: "Answers questions about billing and lending platforms, combining hybrid RAG with read-only tools for transaction status, biller lookups and dispute tracking.",
-    tech: ["LangGraph", "Hybrid RAG", "Tool calling"],
-  },
+/** Work for EthSwitch, shown first. */
+export const currentProjects = [
   {
     title: "Real-time fraud detection",
     text: "Shadow-mode deployment of an open-source fraud engine, stress-tested on simulated payment traffic, plus evaluation of LightGBM models exported to ONNX.",
     tech: ["LightGBM", "ONNX", "Docker"],
   },
+  {
+    title: "Agentic platform assistant",
+    text: "Answers questions about billing and lending platforms, combining hybrid RAG with read-only tools for transaction status, biller lookups and dispute tracking.",
+    tech: ["LangGraph", "Hybrid RAG", "Tool calling"],
+  },
+];
+
+export const moreProjects = [
   {
     title: "Video customer support agent",
     text: "A live video assistant that joins a digital persona and voice synthesis to a grounded knowledge base with sub-second retrieval.",

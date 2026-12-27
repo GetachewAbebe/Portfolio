@@ -30,7 +30,7 @@ Add an entry to `caseStudies` in `src/data/portfolio.ts`:
 },
 ```
 
-Four or five steps fit best. Projects without a measured result belong in `moreProjects`.
+Four or five steps fit best. Projects without a measured result belong in `moreProjects`, or in `currentProjects` to appear first.
 
 ## Keep the CV in step
 

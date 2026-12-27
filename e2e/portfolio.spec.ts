@@ -43,14 +43,28 @@ test("content is in the HTML before JavaScript runs", async ({ request }) => {
   expect(html).toContain('href="mailto:gechachin@gmail.com"');
 });
 
-test("every section is visible with JavaScript off", async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
-  const page = await context.newPage();
-  await page.goto("./");
+for (const failure of ["is off", "fails to load"]) {
+  test(`every section appears when JavaScript ${failure}`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({ javaScriptEnabled: failure !== "is off", baseURL });
+    const page = await context.newPage();
+    await page.route("**/*.js", (route) => route.abort());
+    await page.goto("./");
+    await expect(page.locator("main > section[aria-labelledby] > div")).toHaveCount(5);
+    await revealAll(page);
+    await context.close();
+  });
+}
+
+test("every section is printed without scrolling first", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
   const content = page.locator("main > section[aria-labelledby] > div");
   await expect(content).toHaveCount(5);
   for (const section of await content.all()) await expect(section).toHaveCSS("opacity", "1");
-  await context.close();
+});
+
+test("current fraud and platform work comes first in Projects", async ({ page }) => {
+  const titles = await page.locator("#projects article > h3").allTextContents();
+  expect(titles.slice(0, 2)).toEqual(["Real-time fraud detection", "Agentic platform assistant"]);
 });
 
 test("navigation links scroll to their sections", async ({ page, isMobile }) => {

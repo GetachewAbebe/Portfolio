@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { caseStudies, film, moreProjects } from "../../data/portfolio";
+import { caseStudies, currentProjects, film, moreProjects } from "../../data/portfolio";
 import Section from "../Section/Section";
 import TagList from "../Section/TagList";
 import TextLink from "../Section/TextLink";
@@ -33,6 +33,12 @@ function ProjectCard({ title, text, tech, result, children }: CardProps) {
 export default function Projects() {
   return (
     <Section id="projects" title="Projects">
+      <div className="mb-6 grid gap-6 md:grid-cols-2">
+        {currentProjects.map((project) => (
+          <ProjectCard key={project.title} {...project} />
+        ))}
+      </div>
+
       <article className={`grid overflow-hidden lg:grid-cols-2 ${cardClass}`}>
         <img
           src={film.image}
@@ -57,7 +63,7 @@ export default function Projects() {
         </div>
       </article>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         {caseStudies.map((study) => (
           <ProjectCard
             key={study.title}

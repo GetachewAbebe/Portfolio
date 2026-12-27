@@ -1,4 +1,3 @@
-import { MotionConfig } from "framer-motion";
 import About from "./components/About/About";
 import Achievements from "./components/Achievements/Achievements";
 import Contact from "./components/Contact/Contact";
@@ -11,7 +10,7 @@ import Skills from "./components/Skills/Skills";
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-cyan-400 focus:px-4 focus:py-2 focus:font-semibold focus:text-slate-950"
@@ -29,7 +28,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   );
 }
 

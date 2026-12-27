@@ -6,14 +6,14 @@ The portfolio is a static single-page site. There is no backend: the build produ
 
 `src/main.tsx` mounts `src/App.tsx`, which lays out the page in order:
 
-| Component                                  | Role                                                                                |
-| ------------------------------------------ | ----------------------------------------------------------------------------------- |
-| `Navbar`                                   | fixed navigation that marks the section in view, with a menu button below 768px     |
-| `Hero`                                     | name, headline, main actions and profile links, over `ParticlesBackground`          |
-| `Achievements`                             | four measured results                                                               |
-| `Projects`                                 | a featured project and a grid of cards; three open a case study (`CaseStudyDialog`) |
-| `Experience`, `About`, `Skills`, `Contact` | the remaining sections                                                              |
-| `Footer`                                   | copyright and profile links                                                         |
+| Component                                  | Role                                                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `Navbar`                                   | fixed navigation that marks the section in view, with a menu button below 768px                   |
+| `Hero`                                     | name, headline, main actions and profile links, over `ParticlesBackground`                        |
+| `Achievements`                             | four measured results                                                                             |
+| `Projects`                                 | current work, a featured project and a grid of cards; three open a case study (`CaseStudyDialog`) |
+| `Experience`, `About`, `Skills`, `Contact` | the remaining sections                                                                            |
+| `Footer`                                   | copyright and profile links                                                                       |
 
 `Section` gives the titled sections the same layout and fade-in, and sets the `id` that navigation links point to.
 
@@ -33,8 +33,10 @@ The portfolio is a static single-page site. There is no backend: the build produ
 
 **Self-hosted font.** Inter is bundled with the site, so visitors make no request to a font service.
 
+**Sections visible by default.** The fade-in is a CSS scroll animation (`.reveal` in `src/index.css`), so content still appears if JavaScript fails, when printing, and in browsers without scroll animations.
+
 **Reduced motion.** With the system setting on, particles stay still, sections do not slide and scrolling is instant.
 
 ## Testing
 
-The Playwright tests in `e2e/` run against the production build, in desktop and phone layouts. They cover navigation, the phone menu, copying the email address, the CV download, images, the link preview image, the prerendered HTML, the page with JavaScript off, a 320px layout and WCAG 2.2 AA rules. Any browser console error fails a test.
+The Playwright tests in `e2e/` run against the production build, in desktop and phone layouts. They cover navigation, the phone menu, copying the email address, the CV download, images, the link preview image, the prerendered HTML, the page without JavaScript, printing, a 320px layout and WCAG 2.2 AA rules. Any browser console error fails a test.

@@ -31,6 +31,25 @@ body {
   outline-offset: 3px;
 }
 
+/* Sections fade in as they enter the screen. They are visible by default, so they never depend
+   on JavaScript, and they stay visible in print and in browsers without scroll animations. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
